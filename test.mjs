@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newTrip,importBatch,balance,importStatement,confirmSettlement,newRequest,policy,assess,revise,decide} from './model.mjs';
+import {newTrip,importBatch,balance,importStatement,confirmSettlement,newRequest,policy,assess,revise,decide,requestAdvice,matchSecondLine,closeTrip,trustReview,issueOrder} from './model.mjs';
 test('batch and bank replay keep the journals balanced and post once',()=>{
   const s=newTrip(); importBatch(s);
   assert.equal(s.entries.size,3); assert.equal(balance(s,'Provider clearing'),452400);
@@ -26,4 +26,47 @@ test('revision invalidates approval and history survives replays',()=>{
   assert.equal(r.history.length,1);revise(r,{pence:240000});decide(r,'2026-12-09');
   assert.equal(r.history[0].revision,1);assert.equal(r.history[0].pence,180000);
   assert.equal(r.history[1].revision,2);assert.match(r.history[1].outcome,/limit/);
+});
+
+test('split payout requires independent matching evidence before posting and closure',()=>{
+  const s=newTrip();
+  assert.equal(closeTrip(s),false);
+  importStatement(s,450000);
+  assert.equal(matchSecondLine(s,'BANK-09'),false);
+  assert.ok(requestAdvice(s));
+  assert.equal(matchSecondLine(s,'BANK-08'),false);
+  assert.equal(confirmSettlement(s),'Hold');
+  assert.ok(matchSecondLine(s,'BANK-09'));
+  assert.equal(confirmSettlement(s),'Posted');
+  assert.equal(confirmSettlement(s),'Already posted');
+  assert.equal(s.entries.size,5);
+  assert.equal(balance(s,'Bank'),452400);
+  assert.equal(balance(s,'Provider clearing'),0);
+  assert.ok(closeTrip(s));
+  assert.equal(closeTrip(s),false);
+});
+test('a revised order needs a fresh decision and commits exactly once',()=>{
+  const r=newRequest(), day='2026-12-09';
+  decide(r,day);revise(r,{pence:240000});
+  assert.equal(issueOrder(r),false);
+  assert.equal(trustReview(r,day,'approve'),false);
+  decide(r,day);
+  assert.equal(trustReview(r,'2026-12-08','approve'),false);
+  assert.ok(trustReview(r,day,'approve'));
+  assert.ok(issueOrder(r));
+  assert.deepEqual(r.order,{id:'PO-SC-18',revision:2,pence:240000,approvedBy:'Robin Vale',school:'Northfield'});
+  assert.equal(issueOrder(r),false);
+  assert.throws(()=>revise(r,{pence:200000}));
+});
+test('trust mandate enforces independence, ceiling and revision after return',()=>{
+  for (const changes of [{pence:520000},{requester:'Robin Vale',pence:240000}]){
+    const r=newRequest(),day='2026-12-09';
+    revise(r,changes);decide(r,day);
+    assert.equal(trustReview(r,day,'approve'),false);
+    assert.ok(trustReview(r,day,'return'));
+    assert.equal(trustReview(r,day,'approve'),false);
+    assert.equal(issueOrder(r),false);
+    revise(r,{pence:180000});decide(r,day);
+    assert.ok(issueOrder(r));
+  }
 });
