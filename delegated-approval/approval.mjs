@@ -27,6 +27,12 @@ function render(){
  const invalidReviewDay=!el('day').value || (review && el('day').value<routed.day);
  el('lead').disabled=invalidReviewDay || r.pence>500000;
  el('sendback').disabled=invalidReviewDay;
+ const follow=el('followOrder');
+ follow.hidden=r.order?.pence!==240000;
+ if(!follow.hidden){
+   const query=new URLSearchParams({order:r.order.id,school:r.order.school,revision:r.order.revision});
+   follow.href='../science-kits/?'+query;
+ }
  el('issue').hidden=!approved || issued;
  el('commitment').innerHTML=[['Opening science budget',budget],['Committed on purchase order',r.order?.pence || 0],['Available after commitments',budget-(r.order?.pence || 0)]].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+money(value)+'</dd></div>').join('');
  el('history').replaceChildren(...r.history.map(h=>{

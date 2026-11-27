@@ -1,4 +1,26 @@
 import test from 'node:test';
+import {openCase,importInvoice,advance,balances,invoice} from './science-kits/case.mjs';
+
+for (const branch of ['deliver','cancel']) {
+  test('science invoice resolves via '+branch+' with one posting',()=>{
+    const c=openCase();
+    assert.equal(importInvoice(c),null);
+    assert.ok(advance(c,'receive'));
+    assert.equal(importInvoice(c).duplicate,false);
+    assert.equal(advance(c,'post'),false);
+    assert.ok(advance(c,'query'));
+    assert.ok(advance(c,branch));
+    assert.equal(advance(c,'post'),false);
+    assert.ok(advance(c,branch==='deliver'?'confirm':'credit'));
+    assert.ok(advance(c,'post'));
+    const net=branch==='deliver'?240000:200000;
+    assert.deepEqual(balances(c),{committed:0,posted:net,available:1000000-net});
+    const before=structuredClone(c);
+    assert.equal(importInvoice(c,{...invoice,number:' inv-208 '}).original.number,'INV-208');
+    assert.equal(advance(c,'post'),false);
+    assert.deepEqual(c,before);
+  });
+}
 import assert from 'node:assert/strict';
 import {newTrip,importBatch,balance,importStatement,confirmSettlement,newRequest,policy,assess,revise,decide,requestAdvice,matchSecondLine,closeTrip,trustReview,issueOrder} from './model.mjs';
 test('batch and bank replay keep the journals balanced and post once',()=>{

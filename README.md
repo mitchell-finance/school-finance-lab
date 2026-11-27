@@ -6,16 +6,19 @@
 | --- | --- |
 | [Reconcile a school trip](https://mitchell-finance.github.io/school-finance-lab/trip-settlement/) | Families paid £4,800. Why did £4,524 reach the bank? |
 | [Cover an absent budget holder](https://mitchell-finance.github.io/school-finance-lab/delegated-approval/) | Who can approve a revised science order while the budget holder is away? |
+| [Match the science kits invoice](https://mitchell-finance.github.io/school-finance-lab/science-kits/) | What happens when twelve kits are billed but ten arrive? |
 
-I’m Stephen Mitchell. I built both examples with fictional aggregate data. In the first, I can trace the deposits and fees to the clearing account. In the second, I can trace each decision to a role, request revision and policy. The simulated controls run in the browser. Refresh or reset starts that scenario again. No payment is sent, personal data collected by the demos, or live approval granted.
+I’m Stephen Mitchell. I built these examples with fictional aggregate data. In the first, I can trace the deposits and fees to the clearing account. In the second, I can trace each decision to a role, request revision and policy. The simulated controls run in the browser. Refresh or reset starts that scenario again. No payment is sent, personal data collected by the demos, or live approval granted.
 
 ![Trip reconciliation](screens/trip.png)
 ![Delegation worklist](screens/approval.png)
 
-## Two routes to try
+## Routes to try
 
 - **School trip.** Start with £4,500. Request advice PA-41 and check the following day’s receipts. Both candidates are £24. Only one carries the trip reference. Match it, post both bank lines and sign off the clearing account.
 - **Science purchase.** Approve the £1,800 request, then apply the revised £2,400 quote. Escalate revision 2, review it as the trust finance lead and issue the order. The £10,000 budget then has £7,600 available. Try £5,200 on a fresh run to see a quotation returned.
+
+- **[Science kits invoice](https://mitchell-finance.github.io/school-finance-lab/science-kits/).** Open the issued £2,400 order, receive ten kits and query the invoice for twelve. Try both a final delivery and a credit, re-import the invoice and inspect the budget evidence.
 
 ## Inspect the workings
 
