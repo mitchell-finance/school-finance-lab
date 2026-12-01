@@ -1,4 +1,16 @@
 import test from 'node:test';
+import {applyPriceCredit} from './science-kits/case.mjs';
+test('changed copy blocks posting until its price credit is matched, including replay',()=>{
+  const c=openCase();advance(c,'receive');importInvoice(c);advance(c,'query');
+  advance(c,'deliver');advance(c,'confirm');
+  const amended={...invoice,price:21000};
+  assert.ok(importInvoice(c,amended).conflict);
+  assert.equal(advance(c,'post'),false);
+  assert.ok(importInvoice(c).duplicate);
+  assert.ok(applyPriceCredit(c));assert.equal(applyPriceCredit(c),false);
+  importInvoice(c,amended);assert.ok(advance(c,'post'));
+  assert.equal(balances(c).posted,240000);
+});
 import {openCase,importInvoice,advance,balances,invoice} from './science-kits/case.mjs';
 
 for (const branch of ['deliver','cancel']) {

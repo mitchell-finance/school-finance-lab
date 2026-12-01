@@ -17,7 +17,7 @@ const transitions = {
 };
 export function advance(c, action) {
   const step=transitions[action];
-  if (!step || step[0]!==c.stage) return false;
+  if (c.priceHold || !step || step[0]!==c.stage) return false;
   if (action==='receive') c.received=10;
   if (action==='confirm') c.received+=2;
   if (action==='cancel') c.cancelled=2;
@@ -34,12 +34,30 @@ export function advance(c, action) {
 }
 export function importInvoice(c, doc=invoice) {
   const key=doc.supplier.trim().toUpperCase()+'/'+doc.number.trim().toUpperCase();
-  if(c.invoices.has(key)) return {duplicate:true, original:c.invoices.get(key)};
+  if(c.invoices.has(key)) {
+    const original=c.invoices.get(key);
+    if(original.quantity===doc.quantity && original.price===doc.price) return {duplicate:true, original};
+    if(!Number.isSafeInteger(doc.quantity) || doc.quantity<=0 || !Number.isSafeInteger(doc.price) || doc.price<=0) return null;
+    const version=JSON.stringify([key,doc.quantity,doc.price]);
+    if(!c.priceHold && c.resolvedVersion!==version){
+      c.priceHold={version,quantity:doc.quantity,price:doc.price};
+      c.trail.push('Finance hold · Same invoice reference with different quantity or price. Original retained.');
+    }
+    return {conflict:true,original};
+  }
   if(c.stage!=='invoice' || key!=='LAB-14/INV-208' || doc.quantity!==12 || doc.price!==price) return null;
   c.invoices.set(key,{...doc});
   c.stage='hold';
   c.trail.push('INV-208 · Imported once. Invoice held because 12 billed exceeds 10 received.');
   return {duplicate:false};
+}
+export function applyPriceCredit(c) {
+  // CN-209 offsets the £10 uplift on all twelve kits on the replacement document.
+  if(c.priceHold?.quantity!==12 || c.priceHold.price!==21000) return false;
+  c.resolvedVersion=c.priceHold.version;
+  c.priceHold=null;
+  c.trail.push('CN-209 · Finance matched £120 against the £2,520 replacement. Net invoice restored to £2,400.');
+  return true;
 }
 export function balances(c) {
   const committed=(12-c.cancelled)*price-c.posted;

@@ -1,4 +1,4 @@
-import {openCase, importInvoice, advance, balances} from './case.mjs';
+import {invoice, applyPriceCredit, openCase, importInvoice, advance, balances} from './case.mjs?v=price-review';
 import {money, showProgress} from '../workflow.mjs';
 import {budget} from '../model.mjs';
 
@@ -43,14 +43,28 @@ function render(message){
     };
     return button;
   }));
-  rows('match',[['Purchase order','12 × £200'],['Kits received',state.received+' of 12'],['Supplier invoice',state.invoices.size?'INV-208 · £2,400':'Awaiting import'],['Credit matched',money(state.credit)]]);
+  rows('match',[['Purchase order','12 × £200'],['Kits received',state.received+' of 12'],['Supplier invoice',state.invoices.size?'INV-208 · £2,400':'Awaiting import'],['Replacement invoice',state.priceHold || state.resolvedVersion?'£2,520':'—'],['Price credit CN-209',state.resolvedVersion?'£120':'—'],['Undelivered kits credit',money(state.credit)]]);
   const b=balances(state);
   rows('budget',[['Opening allocation',money(budget)],['Open commitment',money(b.committed)],['Posted spend',money(b.posted)],['Available',money(b.available)]]);
   el('explanation').textContent='Available equals the opening allocation less open commitments and posted spend. '+(state.cancelled?'CAN-18 releases £400 of the order. ':'')+(state.posted?'AP-208 converts the remaining order value into spend.':'PO-SC-18 reserves the outstanding order value.');
   el('trail').replaceChildren(...state.trail.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+  el('amended').hidden=!state.invoices.size || Boolean(state.priceHold || state.resolvedVersion) || state.stage==='closed';
+  if(state.priceHold){
+    el('owner').textContent='Accounts payable';
+    el('task').textContent='Resolve the changed invoice';
+    el('instruction').textContent='INV-208 was £2,400. The supplier’s replacement bills twelve kits at £210 each (£2,520). The approved price is £200. Credit CN-209 covers the £120 uplift.';
+    const button=document.createElement('button');
+    button.textContent='Match supplier price credit CN-209';
+    button.onclick=()=>{applyPriceCredit(state);render(state.trail.at(-1));};
+    el('actions').replaceChildren(button);
+  }
   el('repeat').hidden=!state.invoices.size;
   el('result').textContent=message;
 }
+el('amended').onclick=()=>{
+  importInvoice(state,{...invoice,price:21000});
+  render('Changed invoice held for review. The original commitment is preserved.');
+};
 el('task').tabIndex=-1;
 el('repeat').onclick=()=>{
   const {original}=importInvoice(state);
