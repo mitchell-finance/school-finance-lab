@@ -59,6 +59,9 @@ function render(message){
     el('actions').replaceChildren(button);
   }
   el('repeat').hidden=!state.invoices.size;
+  const inspection=el('inspection');
+  inspection.hidden=state.stage!=='closed' || state.received!==12;
+  if(!inspection.hidden && linked) inspection.href='inspection.html?school='+encodeURIComponent(query.get('school'));
   el('result').textContent=message;
 }
 el('amended').onclick=()=>{

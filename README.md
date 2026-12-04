@@ -7,6 +7,7 @@
 | [Reconcile a school trip](https://mitchell-finance.github.io/school-finance-lab/trip-settlement/) | Families paid £4,800. Why did £4,524 reach the bank? |
 | [Cover an absent budget holder](https://mitchell-finance.github.io/school-finance-lab/delegated-approval/) | Who can approve a revised science order while the budget holder is away? |
 | [Match the science kits invoice](https://mitchell-finance.github.io/school-finance-lab/science-kits/) | What happens when twelve kits are billed but ten arrive? |
+| [Review a failed inspection](https://mitchell-finance.github.io/school-finance-lab/science-kits/inspection.html) | Two kits fail after the £2,400 invoice is posted. Do replacements or a £400 credit change the budget? |
 
 I’m Stephen Mitchell. I built these examples with fictional aggregate data. In the first, I can trace the deposits and fees to the clearing account. In the second, I can trace each decision to a role, request revision and policy. The simulated controls run in the browser. Refresh or reset starts that scenario again. No payment is sent, personal data collected by the demos, or live approval granted.
 

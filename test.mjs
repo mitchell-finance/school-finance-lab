@@ -1,4 +1,22 @@
 import test from 'node:test';
+import {newInspection,act,position} from './science-kits/inspection-case.mjs';
+
+test('replacement receipt alone cannot close a post-invoice quality claim',()=>{
+  const c=newInspection();act(c,'inspect');act(c,'replace');act(c,'receive');
+  assert.equal(c.accepted,10);assert.equal(c.claim,40000);
+  assert.equal(act(c,'post'),false);
+  assert.ok(act(c,'accept'));assert.equal(act(c,'accept'),false);
+  assert.equal(c.claim,0);assert.equal(c.accepted,12);
+  assert.deepEqual(position(c),{spend:240000,available:760000});
+});
+
+test('post-inspection credit is separate from the invoice and can post only once',()=>{
+  const c=newInspection();act(c,'inspect');assert.equal(act(c,'post'),false);
+  act(c,'credit');assert.equal(position(c).spend,240000);assert.equal(c.claim,40000);
+  assert.ok(act(c,'post'));assert.equal(act(c,'post'),false);
+  assert.equal(c.claim,0);assert.equal(c.originalSpend,240000);assert.equal(c.accepted,10);
+  assert.deepEqual(position(c),{spend:200000,available:800000});
+});
 import {applyPriceCredit} from './science-kits/case.mjs';
 test('changed copy blocks posting until its price credit is matched, including replay',()=>{
   const c=openCase();advance(c,'receive');importInvoice(c);advance(c,'query');
