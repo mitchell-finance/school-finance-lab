@@ -28,6 +28,12 @@ I’m Stephen Mitchell. I built these examples with fictional aggregate data. In
 
 </details>
 
+## Review it yourself
+
+Choose a route above and keep the references from the decision history. To check the purchasing route independently, give your AI tool the [invoice events](science-kits/case.mjs) and [inspection records](science-kits/inspection-case.mjs), then ask:
+
+> Compare the credit for two undelivered kits with the credit for two kits that failed after posting. What triggered each credit, which record closes the exception, and when does the budget change?
+
 ## Inspect the workings
 
 [Transaction and delegation rules](model.mjs) · [Tests](test.mjs). Run `node --test test.mjs`. Serve this folder with `python -m http.server` and open the printed local address. Each journal uses integer pence and one debit and credit of equal value. The fictional trip collections are deposits pending the event. The cover limit is per request. The simulated handovers and decision history illustrate policy; production identity, authorisation and retention would need separate implementation.
