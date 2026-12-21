@@ -35,9 +35,9 @@
     span{display:block;margin-top:5px;font-size:13px}
     textarea{width:100%;box-sizing:border-box;height:10rem}
   </style>
-  <div><button type="button">Copy explanation prompt</button>
+  <strong>Review with AI</strong><div><button type="button">Copy explanation prompt</button>
   <button type="button">Copy independent check</button>
-  <a href="${school?'../':'https://github.com/mitchell-finance/finance-ai-portfolio#find-a-worked-example'}">${school?'School Finance Lab':'All finance examples'}</a></div>
+  <a href="${school?'../':'https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example'}">${school?'School Finance Lab':'All finance examples'}</a></div>
   <span aria-live="polite">Paste into your AI assistant. Includes the original sample records.</span>
   <textarea readonly hidden aria-label="Prompt to copy"></textarea>`;
   const field = panel.querySelector('textarea');
