@@ -28,10 +28,10 @@
   const panel = host.attachShadow({mode:'open'});
   const school = id >= 24 && id < 28;
   panel.innerHTML = `<style>
-    :host{display:block;margin:12px 0;font:14px/1.5 system-ui;text-align:left;letter-spacing:normal}
+    :host{display:block;margin:12px 0;font:14px/1.5 'Public Sans',Arial,sans-serif;text-align:left;letter-spacing:normal}
     div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    button,a{font:600 14px/1.4 system-ui;color:#075552;background:#f1f8f6;border:1px solid #a1c6bb;border-radius:6px;padding:8px 12px;cursor:pointer}
-    button:hover,a:hover{background:#e1f2eb}
+    button,a{font:600 14px/1.4 'Public Sans',Arial,sans-serif;color:#174cc2;background:#ffffff;border:1px solid #bdcce0;border-radius:4px;padding:8px 12px;cursor:pointer}
+    button:hover,a:hover{background:#e7eeff}
     span{display:block;margin-top:5px;font-size:13px}
     textarea{width:100%;box-sizing:border-box;height:10rem}
   </style>

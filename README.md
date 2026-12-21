@@ -1,3 +1,5 @@
+[![Mitchell Finance](assets/masthead.svg)](https://mitchell-finance.github.io/school-finance-lab/)
+
 # School Finance Lab
 
 I use fictional school records to trace a trip settlement and a purchase from approval through to inspection.
