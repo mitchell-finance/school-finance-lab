@@ -19,4 +19,7 @@
 <a href="../">Back to the collection</a><section aria-label="Review it yourself"><h2>Review it yourself</h2><p>Use the records shown in the workflow or give your AI tool the <a href="https://github.com/mitchell-finance/school-finance-lab/blob/main/science-kits/case.mjs">case evidence</a> and <a href="https://github.com/mitchell-finance/school-finance-lab/blob/main/model.mjs">finance rules</a>. Ask:</p><blockquote>Compare the order for twelve kits with the receipt for ten. Trace both supplier responses and explain what prevents the same invoice being posted twice.</blockquote></section>
 </main>
 <footer>Mitchell Finance &amp; Technology · Illustrative school records · <a href="https://github.com/mitchell-finance/school-finance-lab">Source and tests</a><p><a href="mailto:stephen@mitchellfinance.co.uk?subject=School%20purchasing%20enquiry&amp;body=Hi%20Stephen%2C%0D%0ACould%20we%20discuss%20your%20School%20purchasing%20example%20and%20how%20it%20could%20work%20for%20our%20trust%3F">Discuss school purchasing with me ↗</a> · <a href="https://mitchell-finance.github.io/finance-ai-portfolio/#find-a-worked-example">Browse all examples</a></p></footer>
-<script type="module" src="invoice.mjs?v=inspection"></script></body></html>
+<script type="module" src="invoice.mjs?v=inspection"></script><script type="module">
+import {assessment} from "../assets/evidence.mjs";
+assessment(document.querySelector('main'),'science-kits',document.querySelector('h1').textContent,'https://github.com/mitchell-finance/school-finance-lab/blob/main/','../school-evidence.zip','The pack includes all four school workflows.');
+</script></body></html>
